@@ -2,13 +2,12 @@ name: release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 permissions: {}
 
 jobs:
   goreleaser:
-
     permissions:
       contents: write # To publish the release.
       id-token: write # To federate for the GPG key.
@@ -18,17 +17,43 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a90bcbc6539c36a85cdfeb73f7e2f433735f215b # v2.15.0
+        uses: step-security/harden-runner@fe104658747b27e96e4f7e80cd0a94068e53901d # v2.16.1
         with:
           egress-policy: audit
+          allowed-endpoints: >
+            *.blob.core.windows.net:443
+            *.githubapp.com:443
+            9236a389bd48b984df91adc1bc924620.r2.cloudflarestorage.com:443
+            api.github.com:443
+            cgr.dev:443
+            cloudresourcemanager.googleapis.com:443
+            dl.google.com:443
+            ghcr.io:443
+            github.com:443
+            go.dev:443
+            goreleaser.com:443
+            iamcredentials.googleapis.com:443
+            keys.openpgp.org:11371
+            keys.openpgp.org:443
+            objects.githubusercontent.com:443
+            proxy.golang.org:443
+            raw.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            secretmanager.googleapis.com:443
+            storage.googleapis.com:443
+            sts.googleapis.com:443
+            sum.golang.org:443
+            uploads.github.com:443
+            _pgpkey-http._tcp.keys.openpgp.org:443
+            metadata.google.internal:443
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - run: git fetch --prune --unshallow
 
-      - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+      - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
-          go-version-file: 'go.mod'
+          go-version-file: "go.mod"
           check-latest: true
           cache: false
 
