@@ -75,11 +75,23 @@ init_gke() {
     # Set a default context to better mimic a local setup
     kubectl config set-context default --cluster=kubernetes --user=default --namespace=default
     kubectl config use-context default
+
+    # Ensure required environment variables are set
+    if [ -z "${POD_NAME-}" ] || [ -z "${POD_NAMESPACE-}" ]; then
+      error "POD_NAME and POD_NAMESPACE environment variables must be set"
+      exit 1
+    fi
+
+    info "Waiting for pod ${POD_NAME} to be ready..."
+    if ! kubectl wait --for=condition=Ready=true pod/"${POD_NAME}" -n "${POD_NAMESPACE}" --timeout=60s; then
+      error "Pod ${POD_NAME} failed to become ready"
+      exit 1
+    fi
   else
-    warn "kubectl missing, skipping context setup"
+    echo "kubectl missing, skipping..."
   fi
 
-  exec "$cmd"
+  eval "$cmd"
 }
 
 # Initialize and manage a Docker-in-Docker environment.

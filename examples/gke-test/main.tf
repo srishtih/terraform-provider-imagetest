@@ -23,7 +23,7 @@ resource "imagetest_tests" "gke_basic" {
       region     = "us-central1"
       
       # Use a unique cluster name to avoid conflicts
-      cluster_name = "imagetest-gke-fresh"
+      # cluster_name = "imagetest-gke-test-final"  # Let GKE auto-generate
       
       # Optional: customize cluster
       # node_count    = 2
